@@ -4,7 +4,9 @@ Better Forever Chat's formatting in the Daylight chat.
 
 ![Daylight BFC](Screenshots/banner.png)
 
-Daylight keeps its channel names and the other short tags. Better Forever Chat still supplies the icons, the names, the colours, and the copy links. A line it filters is taken out of the Daylight chat as well.
+![General](Screenshots/chat.png)
+
+Daylight keeps its channel names and the other short tags. Better Forever Chat still supplies the icons, the names, the colours, and the copy links. A line it filters is taken out of the Daylight chat as well. The names in these shots are blurred.
 
 The bridge runs while the chat style is Daylight. Classic already shows the rewritten lines on the game's own chat windows.
 
@@ -52,7 +54,7 @@ There is no slash command. The switches are on the BFC Bridge page. Better Forev
 
 ## Deutsch
 
-Daylight BFC zeigt Better Forever Chats Formatierung im Chat von Daylight UI. Die Kanalnamen und die übrigen Kurztags bleiben so, wie Daylight sie setzt. General ist dann `[G]`, nicht `[1. Gen]`. Icons, Namen, Farben und Kopierlinks kommen von Better Forever Chat. Eine Zeile, die Better Forever Chat filtert, verschwindet auch im Daylight-Chat.
+Daylight BFC zeigt Better Forever Chats Formatierung im Chat von Daylight UI. Die Kanalnamen und die übrigen Kurztags bleiben so, wie Daylight sie setzt. General ist dann `[G]`, nicht `[1. Gen]`. Icons, Namen, Farben und Kopierlinks kommen von Better Forever Chat. Eine Zeile, die Better Forever Chat filtert, verschwindet auch im Daylight-Chat. Im Screenshot sind die Namen verwischt.
 
 Die Optionen liegen in den Daylight-UI-Einstellungen unter **Valixx's**, Seite **BFC Bridge**. Die Lupe in der Kopfzeile öffnet die Suche, solange der Chat-Stil Daylight ist. Die Positionsoption der Eingabeleiste von Better Forever Chat bleibt aus, sonst verschiebt sie das Eingabefeld. Flüsterkacheln behalten den Text, wie er gesendet wurde. Die Zahl direkt vor dem Namen ist die Stufe.
 
