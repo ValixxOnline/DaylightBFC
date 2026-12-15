@@ -1,0 +1,12 @@
+package-as: DaylightBFC
+
+ignore:
+  - Screenshots
+  - .github
+  - .gitignore
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+enable-nolib-creation: no
