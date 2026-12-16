@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Settings sit under Valixx's in Daylight UI 3.0.
+
 ## 1.0.0
 
 - Shows Better Forever Chat's formatting in the Daylight chat: icons, names, colours, and copy links.
