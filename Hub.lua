@@ -2,9 +2,11 @@
 -- Each plugin loads this file and calls Hub.Join. The newest copy of the file
 -- provides the code. A plugin's own settings stay its own; only its pages move.
 -- A section with no pages is left off the rail, so the plugin's own entry disappears.
+-- Daylight UI 3.0 lists a plugin's pages under its section. The pages sit there
+-- directly, one row each.
 
 local ADDON, ns = ...
-local MINOR = 1
+local MINOR = 2
 
 local lib = _G.ValixxHub
 if type(lib) ~= "table" then
@@ -21,21 +23,6 @@ lib.impl = (function()
     local I = {}
     local PLUGIN = "ValixxHub"
     local SECTION = "plugin:ValixxHub"
-
-    local function Refresh()
-        local P = _G.DaylightUI and rawget(_G.DaylightUI, "OptionsPanel")
-        if type(P) == "table" and type(P.IsShown) == "function" and type(P.Refresh) == "function" then
-            pcall(function() if P:IsShown() then P:Refresh() end end)
-        end
-    end
-
-    local function Show(addon, pageId)
-        S.open = addon
-        local P = _G.DaylightUI and rawget(_G.DaylightUI, "OptionsPanel")
-        if type(P) == "table" and type(P.Show) == "function" then
-            pcall(P.Show, addon .. "." .. tostring(pageId))
-        end
-    end
 
     local function Section(D, spec)
         if S.made then return true end
@@ -58,50 +45,12 @@ lib.impl = (function()
 
     local function Fold(spec, rank)
         if not Section(spec.dui, spec) then return false end
-        local addon, mod = spec.addon, spec.module
-        local opts = mod.options
+        local mod = spec.module
         local plugin = spec.plugin or {}
-        if not S.open then S.open = addon end
-        local items = {}
-        for _, p in ipairs(opts.pages) do
-            local id, label = p.id, p.label
-            items[#items + 1] = {
-                type = "button",
-                label = label,
-                text = "Open",
-                hidden = p.hidden,
-                func = function() Show(addon, id) end,
-            }
+        local pages = mod.options and mod.options.pages
+        if type(pages) == "table" and #pages == 1 then
+            pages[1].label = plugin.short or pages[1].label
         end
-        local pages = {
-            {
-                id = "hub",
-                label = plugin.short or plugin.title or addon,
-                desc = plugin.blurb,
-                groups = { { label = plugin.title or addon, items = items } },
-                onShow = function()
-                    if S.open == addon then return end
-                    S.open = addon
-                    C_Timer.After(0, Refresh)
-                end,
-            },
-        }
-        for _, p in ipairs(opts.pages) do
-            local own, show = p.hidden, p.onShow
-            local q = {}
-            for k, v in pairs(p) do q[k] = v end
-            q.label = "   " .. tostring(p.label or p.id)
-            q.hidden = function(get)
-                if own and own(get) == true then return true end
-                return S.open ~= addon
-            end
-            q.onShow = function(...)
-                S.open = addon
-                if show then return show(...) end
-            end
-            pages[#pages + 1] = q
-        end
-        mod.options = { pages = pages }
         mod.section = SECTION
         mod.pageOrder = rank * 1000
         return true
