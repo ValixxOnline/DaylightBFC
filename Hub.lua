@@ -2,11 +2,11 @@
 -- Each plugin loads this file and calls Hub.Join. The newest copy of the file
 -- provides the code. A plugin's own settings stay its own; only its pages move.
 -- A section with no pages is left off the rail, so the plugin's own entry disappears.
--- Daylight UI 3.0 lists a plugin's pages under its section. The pages sit there
--- directly, one row each.
+-- Since API 1.30 a plugin's pages stay in that plugin's own section, so the
+-- shared entry is not registered there.
 
 local ADDON, ns = ...
-local MINOR = 2
+local MINOR = 3
 
 local lib = _G.ValixxHub
 if type(lib) ~= "table" then
@@ -23,6 +23,11 @@ lib.impl = (function()
     local I = {}
     local PLUGIN = "ValixxHub"
     local SECTION = "plugin:ValixxHub"
+
+    local function sharesSection(D)
+        local api = D and D.API
+        return type(api) ~= "table" or (api.minor or 0) < 30
+    end
 
     local function Section(D, spec)
         if S.made then return true end
@@ -60,7 +65,9 @@ lib.impl = (function()
         local D = spec.dui
         local plugin = D:RegisterPlugin(spec.addon, spec.plugin)
         local opts = spec.module and spec.module.options
-        if plugin and not plugin.off and type(opts) == "table" and type(opts.pages) == "table" and #opts.pages > 0 then
+        local group = plugin and not plugin.off and sharesSection(D)
+            and type(opts) == "table" and type(opts.pages) == "table" and #opts.pages > 0
+        if group then
             S.joined[#S.joined + 1] = spec
             Fold(spec, #S.joined)
         end

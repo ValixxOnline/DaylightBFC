@@ -25,7 +25,7 @@ WoW: Forever, interface `16001`.
 3. Enable **Daylight BFC** at the character select screen.
 4. `/reload`.
 
-`/dui` opens Daylight UI's options. Under **Valixx's**, open **BFC Bridge**.
+`/dui` opens Daylight UI's options. From API 1.30, open **BFC Bridge** in that addon's own section under Plugins. On API 1.29 it sits under **Valixx's**.
 
 Lines already on screen keep the tag they had. New lines use Daylight's short tag.
 
@@ -56,7 +56,7 @@ There is no slash command. The switches are on the BFC Bridge page. Better Forev
 
 Daylight BFC zeigt Better Forever Chats Formatierung im Chat von Daylight UI. Die Kanalnamen und die übrigen Kurztags bleiben so, wie Daylight sie setzt. General ist dann `[G]`, nicht `[1. Gen]`. Icons, Namen, Farben und Kopierlinks kommen von Better Forever Chat. Eine Zeile, die Better Forever Chat filtert, verschwindet auch im Daylight-Chat. Im Screenshot sind die Namen verwischt.
 
-Die Optionen liegen in den Daylight-UI-Einstellungen unter **Valixx's**, Seite **BFC Bridge**. Die Lupe in der Kopfzeile öffnet die Suche, solange der Chat-Stil Daylight ist. Die Positionsoption der Eingabeleiste von Better Forever Chat bleibt aus, sonst verschiebt sie das Eingabefeld. Flüsterkacheln behalten den Text, wie er gesendet wurde. Die Zahl direkt vor dem Namen ist die Stufe.
+Ab API 1.30 liegen die Optionen in den Daylight-UI-Einstellungen unter **BFC Bridge**, in der eigenen Sektion unter Plugins. Auf API 1.29 liegen sie unter **Valixx's**, Seite **BFC Bridge**. Die Lupe in der Kopfzeile öffnet die Suche, solange der Chat-Stil Daylight ist. Die Positionsoption der Eingabeleiste von Better Forever Chat bleibt aus, sonst verschiebt sie das Eingabefeld. Flüsterkacheln behalten den Text, wie er gesendet wurde. Die Zahl direkt vor dem Namen ist die Stufe.
 
 ## License
 
