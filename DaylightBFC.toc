@@ -3,7 +3,7 @@
 ## Notes: Shows Better Forever Chat's formatting in Daylight UI's chat, and opens its search from the chat header.
 ## Notes-deDE: Zeigt Better Forever Chats Formatierung im Chat von Daylight UI und öffnet die Suche aus der Kopfzeile.
 ## Author: Valixx
-## Version: 1.1.0
+## Version: 1.1.1
 ## Dependencies: DaylightUI
 ## OptionalDeps: DaylightUI_Chat, BetterForeverChat
 ## Category: Valixx's

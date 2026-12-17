@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- From Daylight UI API 1.30 the settings stay in this addon's own section. On API 1.29 they stay under Valixx's.
+
 ## 1.1.0
 
 - Settings sit under Valixx's in Daylight UI 3.0.
