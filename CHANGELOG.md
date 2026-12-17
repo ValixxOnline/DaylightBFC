@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- The plugin list shows Valixx's BFC. The addon also loads on interface 16002.
+
 ## 1.1.1
 
 - From Daylight UI API 1.30 the settings stay in this addon's own section. On API 1.29 they stay under Valixx's.
