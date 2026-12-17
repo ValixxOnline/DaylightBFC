@@ -27,6 +27,7 @@ end
 local pluginSpec = {
     needs = { 1, 7 },
     icon = ICON,
+    title = "Valixx's BFC",
     short = "BFC Bridge",
     blurb = "Better Forever Chat's formatting in the Daylight chat.",
 }
