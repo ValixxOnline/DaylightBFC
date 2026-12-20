@@ -50,7 +50,7 @@ Whisper tiles keep the message as it was sent.
 
 ## Slash
 
-There is no slash command. The switches are on the BFC Bridge page. Better Forever Chat keeps `/bfc`.
+`/valixx` opens the welcome window: which of these plugins are installed, their versions, settings, and links. The switches are on the BFC Bridge page. Better Forever Chat keeps `/bfc`.
 
 ## Deutsch
 

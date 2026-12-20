@@ -9,8 +9,10 @@
 ## Category: Valixx's
 ## Group: DaylightBFC
 ## IconTexture: Interface\AddOns\DaylightBFC\Media\icon.png
+## SavedVariables: ValixxHubDB
 ## X-Valixx-Hub: 1
 
 Hub.lua
 Bridge.lua
 Core.lua
+Welcome.lua
