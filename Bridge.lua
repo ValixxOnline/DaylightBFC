@@ -30,7 +30,10 @@ local function clear(t)
 end
 
 function ns.Running(name)
-    return C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(name) or false
+    if not (C_AddOns and C_AddOns.IsAddOnLoaded) then return false end
+    local loading, isLoaded = C_AddOns.IsAddOnLoaded(name)
+    if isLoaded == nil then return loading == true end
+    return isLoaded == true
 end
 
 function ns.Box()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- Options, Search, and Catch up stay available while Better Forever Chat is loaded. The chat handoff uses the same check.
+
 ## 1.1.4
 
 - A welcome window lists Names, Polestar, BFC, and QoL, with install state, version, settings, and a copy link. `/valixx` opens it again.
