@@ -1,5 +1,7 @@
 # Changelog
 
+Each version lists Feature, Fix, and Changed. Tag notes and the GitHub release use the same groups.
+
 ## 1.1.6
 
 - After an update, What's new shows the changelog and a page for each installed plugin. `/valixx news` opens it again.
