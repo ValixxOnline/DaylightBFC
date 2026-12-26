@@ -8,7 +8,7 @@ Better Forever Chat's formatting in the Daylight chat.
 
 Daylight keeps its channel names and the other short tags. Better Forever Chat still supplies the icons, the names, the colours, and the copy links. A line it filters is taken out of the Daylight chat as well. The names in these shots are blurred.
 
-The bridge runs while the chat style is Daylight. Classic already shows the rewritten lines on the game's own chat windows.
+The bridge is only for the Daylight chat. Better Forever Chat already works in the default chat.
 
 ## Requirements
 

@@ -52,7 +52,7 @@ local moduleSpec = {
                             if not chatOn() then
                                 return "Enable Daylight UI Chat. The game's own chat windows already show Better Forever Chat."
                             end
-                            return "On while the chat style is Daylight. Classic already shows the rewritten lines."
+                            return "The bridge is only for the Daylight chat. Better Forever Chat already works in the default chat."
                         end,
                     },
                     {

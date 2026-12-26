@@ -3,6 +3,7 @@
 ## 1.1.6
 
 - After an update, What's new shows the changelog and a page for each installed plugin. `/valixx news` opens it again.
+- The BFC Bridge page says the bridge is only for the Daylight chat. Better Forever Chat already works in the default chat.
 
 ## 1.1.5
 
