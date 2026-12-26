@@ -3,7 +3,7 @@
 -- login never opens four copies. Saved in ValixxHubDB on the account.
 
 local ADDON = ...
-local MINOR = 2
+local MINOR = 5
 
 local lib = _G.ValixxWelcome
 if type(lib) ~= "table" then
@@ -283,7 +283,7 @@ local function build()
     local API = api()
     if not API then return nil end
 
-    local frame = CreateFrame("Frame", "ValixxWelcome", UIParent)
+    local frame = CreateFrame("Frame", "ValixxWelcomeFrame", UIParent)
     frame:SetSize(WIDTH, HEIGHT)
     frame:SetPoint("CENTER")
     frame:SetClampedToScreen(true)
@@ -295,7 +295,7 @@ local function build()
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     frame:Hide()
     API.Skin(frame, { window = true })
-    rememberEscape("ValixxWelcome")
+    rememberEscape("ValixxWelcomeFrame")
 
     frame.title = API.Text(frame, "title")
     frame.title:SetPoint("TOPLEFT", PAD, -14)
@@ -358,7 +358,7 @@ local function build()
 
     frame.slash = API.Text(frame, "tiny")
     frame.slash:SetPoint("BOTTOMLEFT", PAD, 18)
-    frame.slash:SetText(L("/valixx opens this window again.", "/valixx öffnet dieses Fenster wieder."))
+    frame.slash:SetText(L("/valixx opens this window again. /valixx news opens what's new.", "/valixx öffnet dieses Fenster wieder. /valixx news öffnet die Neuigkeiten."))
     paint(frame.slash, "LABEL")
 
     frame.done = API.Button(frame, L("Close", "Schließen"), 24)
@@ -372,6 +372,8 @@ local function build()
     frame:SetScript("OnHide", function()
         hideLink()
         markSeen()
+        local news = _G.ValixxNews
+        if news and news.TryAuto then news.TryAuto() end
     end)
 
     S.frame = frame
@@ -407,7 +409,13 @@ local function tryAuto()
         S.waitCombat = true
         return
     end
-    S.waitSetup, S.waitCombat = nil, nil
+    local news = _G.ValixxNews
+    local newsFrame = news and news.state and news.state.frame
+    if newsFrame and newsFrame.IsShown and newsFrame:IsShown() then
+        S.waitNews = true
+        return
+    end
+    S.waitSetup, S.waitCombat, S.waitNews = nil, nil, nil
     if Show() then S.autoDone = true end
 end
 
@@ -416,7 +424,15 @@ local function wire()
     S.wired = true
 
     SLASH_VALIXXWELCOME1 = "/valixx"
-    SlashCmdList.VALIXXWELCOME = function()
+    SlashCmdList.VALIXXWELCOME = function(msg)
+        msg = strtrim and strtrim(msg or "") or (msg or "")
+        msg = string.lower(msg)
+        if msg == "news" or msg == "changelog" then
+            local news = _G.ValixxNews
+            if news and news.Show and news.Show() then return end
+            DEFAULT_CHAT_FRAME:AddMessage(L("What's new could not open.", "What's new konnte nicht geöffnet werden."))
+            return
+        end
         Show()
     end
 
@@ -428,7 +444,7 @@ local function wire()
             C_Timer.After(LOGIN_DELAY, tryAuto)
             return
         end
-        if S.waitCombat then tryAuto() end
+        if S.waitCombat or S.waitNews then tryAuto() end
     end)
 
     local API = api()

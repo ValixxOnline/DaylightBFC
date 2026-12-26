@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6
+
+- After an update, What's new shows the changelog and a page for each installed plugin. `/valixx news` opens it again.
+
 ## 1.1.5
 
 - Options, Search, and Catch up stay available while Better Forever Chat is loaded. The chat handoff uses the same check.
