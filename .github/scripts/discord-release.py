@@ -8,6 +8,10 @@ import urllib.request
 API = "https://discord.com/api/v10"
 USER_AGENT = "DiscordBot (https://github.com/ValixxOnline, 1.0)"
 CHANGELOG_LIMIT = 2000
+CHUNK_LIMIT = 1900
+UPDATES_ROLE_ID = "1588884171600826428"
+
+UPDATES_ROLE_ID = "1588884171600826428"
 
 ADDONS = {
     "ValixxOnline/DaylightPolestar": {
@@ -81,7 +85,20 @@ def version_block(entry):
     return f"**{entry['version']}**\n{body}" if body else f"**{entry['version']}**"
 
 
-def build_changelog_message(repo, versions):
+def changelog_lines(repo, versions):
+    lines = [
+        "**Changelog**",
+        f"https://github.com/{repo}/blob/master/CHANGELOG.md",
+        "",
+    ]
+    for index, entry in enumerate(versions):
+        if index:
+            lines.append("")
+        lines.extend(version_block(entry).split("\n"))
+    return lines
+
+
+def fit_single_changelog(repo, versions):
     header = f"**Changelog**\nhttps://github.com/{repo}/blob/master/CHANGELOG.md\n"
     blocks = [version_block(entry) for entry in versions]
     full = header + "\n" + "\n\n".join(blocks)
@@ -99,16 +116,30 @@ def build_changelog_message(repo, versions):
             break
         kept.append(block)
 
-    if not kept:
-        fail("Changelog message does not fit in 2000 characters")
+    if kept:
+        older = [entry["version"] for entry in versions[len(kept) :]]
+        message = header + "\n" + "\n\n".join(kept)
+        if older:
+            message += "\n\n**Earlier**\n" + ". ".join(older) + ". Full notes are in the GitHub changelog."
+        if len(message) <= CHANGELOG_LIMIT:
+            return message
 
-    older = [entry["version"] for entry in versions[len(kept) :]]
-    message = header + "\n" + "\n\n".join(kept)
+    latest = versions[0]
+    older = [entry["version"] for entry in versions[1:]]
+    tail = "\n\nFull notes are in the GitHub changelog."
     if older:
-        message += "\n\n**Earlier**\n" + ". ".join(older) + ". Full notes are in the GitHub changelog."
-    if len(message) > CHANGELOG_LIMIT:
-        fail("Changelog message does not fit in 2000 characters")
-    return message
+        tail = "\n\n**Earlier**\n" + ". ".join(older) + ". Full notes are in the GitHub changelog."
+
+    lines = [f"**{latest['version']}**"]
+    for line in latest["lines"]:
+        candidate = header + "\n" + "\n".join(lines + [line]) + tail
+        if len(candidate) > CHANGELOG_LIMIT:
+            break
+        lines.append(line)
+
+    if len(lines) == 1:
+        fail("Changelog header and footer exceed 2000 characters")
+    return header + "\n" + "\n".join(lines) + tail
 
 
 def announcement_notes(versions, version, release_body):
@@ -155,6 +186,8 @@ def main():
 
     payload = {
         "username": "Valixx Releases",
+        "content": f"<@&{UPDATES_ROLE_ID}>",
+        "allowed_mentions": {"roles": [UPDATES_ROLE_ID]},
         "embeds": [
             {
                 "title": f"{addon['title']} {version}",
@@ -177,11 +210,12 @@ def main():
     if not versions:
         fail("CHANGELOG.md has no versions")
 
+    message = fit_single_changelog(repo, versions)
     request("PATCH", f"{API}/channels/{thread}", {"archived": False}, token)
     request(
         "PATCH",
         f"{API}/channels/{thread}/messages/{thread}",
-        {"content": build_changelog_message(repo, versions)},
+        {"content": message},
         token,
     )
     request(
